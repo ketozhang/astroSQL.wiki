@@ -16,11 +16,6 @@ PWD = ...
 # If config.yml is used, `user` and `password` keyword arguments are not needed.
 db = AstroSQL(database=DATABASE, user=USER, password=PWD)
 
-# Optional (Recommended when dealing with multiple databases)
-class BaseModel(Model):
-    class Meta:
-        database = db.database
-
 # Building the Schema
 class Image(BaseModel):
     filename = CharField(primary_key=True, null=False)
@@ -30,6 +25,7 @@ class Image(BaseModel):
 
     class Meta:
         table_name='image' # optional, by default table name is the classname lowercased.
+        database = db.database
 
 Image.create_table()
 ```
